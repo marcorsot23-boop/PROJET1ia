@@ -3,11 +3,14 @@ import SiteLayout from "../layouts/SiteLayout.astro";
 ---
 
 <SiteLayout>
-	<main id="contenu">
+	<main id="contenu" class="home-page">
 		<section class="hero" id="accueil" aria-labelledby="titre-principal">
 			<div class="hero__copy">
 				<p class="eyebrow">Portfolio photographique · Projet de démonstration</p>
-				<h1 id="titre-principal">Des histoires humaines, en images.</h1>
+				<span class="hero__index" aria-hidden="true">01 / 03</span>
+				<h1 id="titre-principal">
+					Le monde, <em>autrement regardé.</em>
+				</h1>
 				<p class="hero__intro">
 					Portrait, mode et lifestyle — textes et identité à valider avec le
 					photographe.
@@ -30,6 +33,7 @@ import SiteLayout from "../layouts/SiteLayout.astro";
 			<div class="section-heading">
 				<p class="eyebrow">Sélection</p>
 				<h2 id="titre-portfolio">Explorer les séries</h2>
+				<span class="section-heading__index" aria-hidden="true">01 / 03</span>
 			</div>
 			<div class="category-grid">
 				<a class="category-card" href="/portfolio/portraits/">
