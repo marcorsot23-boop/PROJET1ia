@@ -1068,7 +1068,6 @@ h2 {
 			"title image"
 			"note image";
 		grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-		border-bottom-color: #555762;
 	}
 
 	.home-page .category-card__image {
