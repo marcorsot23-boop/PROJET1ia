@@ -29,7 +29,12 @@ const {
 		<link rel="icon" href="/favicon.ico" />
 		<title>{title}</title>
 	</head>
-	<body>
+	<body
+		class:list={{
+			"home-site": Astro.url.pathname === "/",
+			"gallery-site": Astro.url.pathname.startsWith("/portfolio/"),
+		}}
+	>
 		<a class="skip-link" href="#contenu">Aller au contenu</a>
 		<SiteHeader />
 		<slot />

@@ -24,6 +24,36 @@ body {
 	color: var(--color-ink);
 	font-family: var(--font-body);
 	line-height: 1.5;
+	position: relative;
+	isolation: isolate;
+}
+
+body::before {
+	position: fixed;
+	top: clamp(6rem, 14vh, 12rem);
+	right: 2vw;
+	z-index: 0;
+	width: min(68vw, 64rem);
+	aspect-ratio: 8 / 5;
+	background: url("/images/camera-silhouette.svg") center / contain no-repeat;
+	content: "";
+	opacity: 0.24;
+	pointer-events: none;
+}
+
+body.home-site {
+	background-color: #101114;
+}
+
+body.home-site::before {
+	opacity: 0.46;
+}
+
+body.gallery-site::before {
+	top: clamp(7rem, 14vh, 11rem);
+	right: 3vw;
+	width: min(54vw, 52rem);
+	opacity: 0.15;
 }
 
 a {
@@ -59,6 +89,8 @@ button:focus-visible {
 	justify-content: space-between;
 	gap: 2rem;
 	padding-inline: max(1.5rem, calc((100% - 80rem) / 2));
+	position: relative;
+	z-index: 1;
 }
 
 .site-header {
@@ -118,6 +150,8 @@ button:focus-visible {
 main {
 	width: min(80rem, calc(100% - 3rem));
 	margin-inline: auto;
+	position: relative;
+	z-index: 1;
 }
 
 .hero {
@@ -687,7 +721,7 @@ h2 {
 	width: 100%;
 	margin-inline: 0;
 	padding-inline: max(1.5rem, calc((100% - 80rem) / 2));
-	background: var(--home-background);
+	background: transparent;
 	color: var(--home-foreground);
 }
 
@@ -752,6 +786,10 @@ h2 {
 	margin: 0;
 }
 
+.home-page .hero h1 {
+	animation: home-title-in 700ms cubic-bezier(0.2, 0.7, 0.2, 1) 100ms both;
+}
+
 .home-page .hero__image::before {
 	position: absolute;
 	top: -0.75rem;
@@ -769,6 +807,80 @@ h2 {
 	height: clamp(30rem, 56vw, 48rem);
 	object-fit: cover;
 	object-position: center 38%;
+	animation: home-photo-in 900ms ease-out 180ms both;
+}
+
+.home-page .hero__viewfinder {
+	position: absolute;
+	inset: -0.55rem;
+	z-index: 1;
+	background:
+		linear-gradient(var(--home-accent), var(--home-accent)) left top / 2.5rem 1px no-repeat,
+		linear-gradient(var(--home-accent), var(--home-accent)) left top / 1px 2.5rem no-repeat,
+		linear-gradient(var(--home-accent), var(--home-accent)) right top / 2.5rem 1px no-repeat,
+		linear-gradient(var(--home-accent), var(--home-accent)) right top / 1px 2.5rem no-repeat,
+		linear-gradient(var(--home-accent), var(--home-accent)) left bottom / 2.5rem 1px no-repeat,
+		linear-gradient(var(--home-accent), var(--home-accent)) left bottom / 1px 2.5rem no-repeat,
+		linear-gradient(var(--home-accent), var(--home-accent)) right bottom / 2.5rem 1px no-repeat,
+		linear-gradient(var(--home-accent), var(--home-accent)) right bottom / 1px 2.5rem no-repeat;
+	opacity: 0;
+	pointer-events: none;
+	animation: home-viewfinder-in 1.7s ease-out 550ms both;
+}
+
+.home-page .hero__viewfinder::before {
+	position: absolute;
+	bottom: -0.7rem;
+	left: 0;
+	width: clamp(2.5rem, 5vw, 4rem);
+	height: 2px;
+	transform: scaleX(0);
+	transform-origin: left center;
+	background: var(--home-accent);
+	content: "";
+	animation: home-accent-draw 600ms ease-out 1.2s both;
+}
+
+@keyframes home-title-in {
+	from {
+		opacity: 0;
+		transform: translateY(0.55rem);
+	}
+
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+@keyframes home-photo-in {
+	from {
+		opacity: 0.15;
+		transform: scale(1.025);
+	}
+
+	to {
+		opacity: 1;
+		transform: scale(1);
+	}
+}
+
+@keyframes home-viewfinder-in {
+	0%,
+	100% {
+		opacity: 0;
+	}
+
+	25%,
+	60% {
+		opacity: 0.78;
+	}
+}
+
+@keyframes home-accent-draw {
+	to {
+		transform: scaleX(1);
+	}
 }
 
 .home-page .hero__image figcaption {
@@ -945,6 +1057,23 @@ h2 {
 }
 
 @media (max-width: 700px) {
+	body::before {
+		top: 50vh;
+		right: 0;
+		width: min(100vw, 32rem);
+		opacity: 0.16;
+	}
+
+	body.gallery-site::before {
+		top: 6rem;
+		width: min(92vw, 30rem);
+		opacity: 0.14;
+	}
+
+	body.home-site::before {
+		opacity: 0.36;
+	}
+
 	.home-page {
 		width: 100%;
 		padding-inline: 1.25rem;
@@ -993,6 +1122,10 @@ h2 {
 		grid-column: 5 / -1;
 		grid-row: 1;
 		align-self: start;
+	}
+
+	.home-page .hero__viewfinder {
+		inset: -0.3rem;
 	}
 
 	.home-page .hero__image img {
@@ -1092,6 +1225,15 @@ h2 {
 }
 
 @media (prefers-reduced-motion: reduce) {
+	.home-page .hero h1,
+	.home-page .hero__image img,
+	.home-page .hero__viewfinder,
+	.home-page .hero__viewfinder::before {
+		animation: none;
+		opacity: 1;
+		transform: none;
+	}
+
 	.home-page .text-link span {
 		transition: none;
 	}
