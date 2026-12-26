@@ -4,9 +4,10 @@
 			<stop stop-color="#474956"/>
 			<stop offset="1" stop-color="#30323e"/>
 		</linearGradient>
-		<radialGradient id="glass" cx="0" cy="0" r="1" gradientTransform="matrix(0 180 -180 0 1000 550)" gradientUnits="userSpaceOnUse">
-			<stop stop-color="#737bce" stop-opacity=".34"/>
-			<stop offset=".56" stop-color="#383a56" stop-opacity=".28"/>
+		<radialGradient id="glass" cx="0" cy="0" r="1" gradientTransform="matrix(178 146 -146 178 905 425)" gradientUnits="userSpaceOnUse">
+			<stop stop-color="#c1c3d0" stop-opacity=".46"/>
+			<stop offset=".22" stop-color="#737bce" stop-opacity=".3"/>
+			<stop offset=".62" stop-color="#383a56" stop-opacity=".28"/>
 			<stop offset="1" stop-color="#17181e"/>
 		</radialGradient>
 	</defs>
@@ -22,7 +23,8 @@
 		<circle cx="1000" cy="559" r="176" fill="url(#glass)"/>
 		<circle cx="1000" cy="559" r="132" stroke="#9698b0" stroke-opacity=".42" stroke-width="3"/>
 		<circle cx="1000" cy="559" r="92" stroke="#9698b0" stroke-opacity=".32" stroke-width="3"/>
-		<path stroke="#9294aa" stroke-linecap="round" stroke-opacity=".42" stroke-width="5" d="M884 464c33-35 77-55 123-55"/>
+		<path stroke="#d4d5df" stroke-linecap="round" stroke-opacity=".52" stroke-width="5" d="M884 464c33-35 77-55 123-55"/>
+		<path stroke="#d4d5df" stroke-linecap="round" stroke-opacity=".2" stroke-width="3" d="M913 447c18-14 40-23 63-26"/>
 		<path stroke="#9294aa" stroke-linecap="round" stroke-opacity=".25" stroke-width="4" d="M858 688c27 31 64 54 105 63"/>
 		<rect x="248" y="426" width="56" height="42" rx="8" fill="#292a34"/>
 		<rect x="1301" y="452" width="46" height="108" rx="12" fill="#292a34"/>
