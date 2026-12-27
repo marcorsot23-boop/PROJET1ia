@@ -1675,6 +1675,36 @@ h2 {
 	}
 }
 
+@media (max-height: 650px) {
+	.home-page .hero {
+		padding-top: clamp(4rem, 14svh, 6rem);
+	}
+
+	.home-page .hero__copy {
+		position: relative;
+		top: auto;
+		left: auto;
+		grid-column: 1 / span 8;
+		grid-row: 1;
+		align-self: end;
+		width: min(52rem, 100%);
+	}
+
+	.home-page h1 {
+		font-size: clamp(1.875rem, min(8.6vw, 10svh), 8rem);
+	}
+
+	.home-page .hero__intro {
+		margin-block: clamp(0.4rem, 2svh, 1rem);
+	}
+}
+
+@media (max-width: 700px) and (max-height: 650px) {
+	.home-page .hero__copy {
+		grid-column: 1 / -1;
+	}
+}
+
 @media (prefers-reduced-motion: reduce) {
 	.home-page .hero h1,
 	.home-page .hero__image img,
