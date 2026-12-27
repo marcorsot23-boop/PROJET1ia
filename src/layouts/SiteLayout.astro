@@ -39,5 +39,215 @@ const {
 		<SiteHeader />
 		<slot />
 		<SiteFooter />
+		<script>
+			const revealSelector =
+				".home-page .category-card, .portfolio-page .category-card, .gallery-page .gallery-item";
+			const revealTargets =
+				document.querySelectorAll<HTMLElement>(revealSelector);
+			const motionPreference = window.matchMedia(
+				"(prefers-reduced-motion: reduce)",
+			);
+
+			if (
+				(document.body.classList.contains("home-site") ||
+					document.body.classList.contains("gallery-site")) &&
+				!motionPreference.matches &&
+				typeof window.IntersectionObserver === "function" &&
+				revealTargets.length > 0
+			) {
+				const revealObserver = new window.IntersectionObserver(
+					(entries) => {
+						for (const entry of entries) {
+							if (!entry.isIntersecting) {
+								continue;
+							}
+
+							entry.target.classList.add("is-visible");
+							revealObserver.unobserve(entry.target);
+						}
+					},
+					{ rootMargin: "0px 0px -10% 0px", threshold: 0.1 },
+				);
+
+				revealTargets.forEach((target, index) => {
+					target.style.setProperty(
+						"--reveal-delay",
+						`${Math.min(index, 4) * 120}ms`,
+					);
+					target.classList.add("motion-ready");
+					revealObserver.observe(target);
+				});
+
+				const supportsParallax =
+					typeof CSS !== "undefined" &&
+					typeof CSS.supports === "function" &&
+					CSS.supports("translate", "0 1px") &&
+					CSS.supports("scale", "1") &&
+					CSS.supports("overflow", "clip") &&
+					typeof window.requestAnimationFrame === "function" &&
+					typeof window.cancelAnimationFrame === "function";
+
+				if (supportsParallax) {
+					const parallaxImages = new Map<HTMLElement, HTMLImageElement>();
+					const activeTargets = new Set<HTMLElement>();
+
+					for (const target of revealTargets) {
+						const image = target.querySelector<HTMLImageElement>("img");
+						if (!image) {
+							continue;
+						}
+
+						image.classList.add("parallax-media");
+						target.classList.add("parallax-ready");
+						image.style.setProperty("--parallax-y", "0px");
+						image.style.setProperty("--parallax-scale", "1");
+						parallaxImages.set(target, image);
+					}
+
+					let parallaxFrame: number | null = null;
+
+					const resetParallax = (image: HTMLImageElement) => {
+						image.style.setProperty("--parallax-y", "0px");
+						image.style.setProperty("--parallax-scale", "1");
+					};
+
+					const updateParallax = () => {
+						parallaxFrame = null;
+
+						if (motionPreference.matches) {
+							for (const image of parallaxImages.values()) {
+								resetParallax(image);
+							}
+							return;
+						}
+
+						const viewportHeight = window.innerHeight;
+						for (const target of activeTargets) {
+							const image = parallaxImages.get(target);
+							if (!image) {
+								continue;
+							}
+
+							const rect = image.getBoundingClientRect();
+							const imageHeight = image.offsetHeight;
+							if (imageHeight === 0) {
+								continue;
+							}
+
+							const previousOffset =
+								Number.parseFloat(
+									image.style.getPropertyValue("--parallax-y"),
+								) || 0;
+							const centerY =
+								rect.top + rect.height / 2 - previousOffset;
+							const progress = Math.max(
+								-1,
+								Math.min(
+									1,
+									(centerY - viewportHeight / 2) /
+										((viewportHeight + imageHeight) / 2),
+								),
+							);
+							const maxOffset = Math.min(22, imageHeight * 0.035);
+							const offset = -progress * maxOffset;
+							const scale = 1 + (2 * Math.abs(offset)) / imageHeight;
+
+							image.style.setProperty(
+								"--parallax-y",
+								`${offset.toFixed(2)}px`,
+							);
+							image.style.setProperty(
+								"--parallax-scale",
+								scale.toFixed(4),
+							);
+						}
+					};
+
+					const scheduleParallax = () => {
+						if (parallaxFrame !== null || motionPreference.matches) {
+							return;
+						}
+
+						parallaxFrame =
+							window.requestAnimationFrame(updateParallax);
+					};
+
+					const parallaxObserver = new window.IntersectionObserver(
+						(entries) => {
+							for (const entry of entries) {
+								if (!(entry.target instanceof HTMLElement)) {
+									continue;
+								}
+
+								const target = entry.target;
+								const image = parallaxImages.get(target);
+								if (!image) {
+									continue;
+								}
+
+								if (entry.isIntersecting) {
+									activeTargets.add(target);
+								} else {
+									activeTargets.delete(target);
+									resetParallax(image);
+								}
+							}
+
+							scheduleParallax();
+						},
+						{ rootMargin: "12% 0px", threshold: 0 },
+					);
+
+					for (const target of parallaxImages.keys()) {
+						parallaxObserver.observe(target);
+					}
+
+					window.addEventListener("scroll", scheduleParallax, {
+						passive: true,
+					});
+					window.addEventListener("resize", scheduleParallax, {
+						passive: true,
+					});
+					const handleMotionPreferenceChange = () => {
+						if (motionPreference.matches) {
+							if (parallaxFrame !== null) {
+								window.cancelAnimationFrame(parallaxFrame);
+								parallaxFrame = null;
+							}
+
+							for (const image of parallaxImages.values()) {
+								resetParallax(image);
+							}
+						} else {
+							scheduleParallax();
+						}
+					};
+
+					if (typeof motionPreference.addEventListener === "function") {
+						motionPreference.addEventListener(
+							"change",
+							handleMotionPreferenceChange,
+						);
+					} else {
+						motionPreference.addListener(handleMotionPreferenceChange);
+					}
+				}
+
+				document.addEventListener("focusin", (event) => {
+					if (!(event.target instanceof Element)) {
+						return;
+					}
+
+					const target = event.target.closest<HTMLElement>(revealSelector);
+					if (!target?.classList.contains("motion-ready")) {
+						return;
+					}
+
+					target.style.setProperty("--reveal-delay", "0ms");
+					target.classList.add("is-visible");
+					revealObserver.unobserve(target);
+				});
+			}
+		</script>
 	</body>
 </html>

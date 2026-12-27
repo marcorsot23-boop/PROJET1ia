@@ -327,6 +327,14 @@ h2 {
 	background: transparent;
 }
 
+.gallery-page .gallery-trigger {
+	overflow: clip;
+}
+
+.portfolio-page .category-card.parallax-ready {
+	overflow: clip;
+}
+
 .portfolio-page .category-card:hover {
 	background: var(--color-surface);
 }
@@ -457,9 +465,136 @@ h2 {
 	outline-offset: 4px;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+	.home-page .category-grid,
+	.portfolio-page .category-grid,
+	.gallery-page .gallery-grid {
+		overflow-x: clip;
+	}
+
+	.home-page .category-card {
+		transition:
+			opacity 980ms cubic-bezier(0.65, 0, 0.35, 1) var(--reveal-delay, 0ms),
+			transform 260ms ease;
+	}
+
+	.portfolio-page .category-card {
+		transition:
+			background-color 180ms ease,
+			opacity 980ms cubic-bezier(0.65, 0, 0.35, 1) var(--reveal-delay, 0ms),
+			transform 260ms ease;
+	}
+
+	.gallery-page .gallery-item {
+		transition:
+			opacity 980ms cubic-bezier(0.65, 0, 0.35, 1) var(--reveal-delay, 0ms),
+			transform 260ms ease;
+	}
+
+	.home-page .category-card--lead,
+	.portfolio-page .category-card:nth-child(odd),
+	.gallery-page .gallery-item:nth-child(odd) {
+		--reveal-x: -56px;
+		--reveal-clip: inset(0 100% 0 0);
+	}
+
+	.home-page .category-card--supporting,
+	.home-page .category-card--offset,
+	.portfolio-page .category-card:nth-child(even),
+	.gallery-page .gallery-item:nth-child(even) {
+		--reveal-x: 56px;
+		--reveal-clip: inset(0 0 0 100%);
+	}
+
+	.home-page .category-card.motion-ready:not(.is-visible),
+	.portfolio-page .category-card.motion-ready:not(.is-visible),
+	.gallery-page .gallery-item.motion-ready:not(.is-visible) {
+		opacity: 0;
+	}
+
+	.home-page .category-card.motion-ready .category-card__image,
+	.portfolio-page .category-card.motion-ready .category-card__image,
+	.gallery-page .gallery-item.motion-ready img {
+		clip-path: inset(0);
+	}
+
+	.home-page .category-card.motion-ready:not(.is-visible) .category-card__image,
+	.portfolio-page .category-card.motion-ready:not(.is-visible) .category-card__image,
+	.gallery-page .gallery-item.motion-ready:not(.is-visible) img {
+		clip-path: var(--reveal-clip, inset(0 0 0 100%));
+	}
+
+	.home-page .category-card.motion-ready .category-card__image {
+		transition:
+			transform 420ms ease,
+			filter 180ms ease,
+			clip-path 1000ms cubic-bezier(0.65, 0, 0.35, 1) var(--reveal-delay, 0ms);
+	}
+
+	.portfolio-page .category-card.motion-ready .category-card__image,
+	.gallery-page .gallery-item.motion-ready img {
+		transition:
+			transform 320ms ease,
+			clip-path 1000ms cubic-bezier(0.65, 0, 0.35, 1) var(--reveal-delay, 0ms);
+	}
+
+	.home-page .category-card:focus-visible,
+	.portfolio-page .category-card:focus-visible,
+	.gallery-page .gallery-item:focus-within {
+		transform: translateY(-0.35rem);
+	}
+}
+
+@supports (translate: 0 1px) and (overflow: clip) {
+	@media (prefers-reduced-motion: no-preference) {
+		.home-page .category-card,
+		.portfolio-page .category-card,
+		.gallery-page .gallery-item {
+			transition:
+				opacity 980ms cubic-bezier(0.65, 0, 0.35, 1)
+					var(--reveal-delay, 0ms),
+				translate 980ms cubic-bezier(0.65, 0, 0.35, 1)
+					var(--reveal-delay, 0ms),
+				transform 260ms ease;
+		}
+
+		.portfolio-page .category-card {
+			transition-property: background-color, opacity, translate, transform;
+			transition-duration: 180ms, 980ms, 980ms, 260ms;
+			transition-timing-function:
+				ease, cubic-bezier(0.65, 0, 0.35, 1),
+				cubic-bezier(0.65, 0, 0.35, 1), ease;
+			transition-delay:
+				0s, var(--reveal-delay, 0ms), var(--reveal-delay, 0ms), 0s;
+		}
+
+		.home-page .category-card.motion-ready:not(.is-visible),
+		.portfolio-page .category-card.motion-ready:not(.is-visible),
+		.gallery-page .gallery-item.motion-ready:not(.is-visible) {
+			translate: var(--reveal-x, 56px) 0;
+		}
+	}
+}
+
+@supports (translate: 0 1px) and (scale: 1) and (overflow: clip) {
+	@media (prefers-reduced-motion: no-preference) {
+		.parallax-media {
+			translate: 0 var(--parallax-y, 0px);
+			scale: var(--parallax-scale, 1);
+		}
+	}
+}
+
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+	.home-page .category-card:hover,
+	.portfolio-page .category-card:hover,
+	.gallery-page .gallery-item:hover {
+		transform: translateY(-0.35rem);
+	}
+
+	.home-page .category-card:hover .category-card__image,
 	.portfolio-page .category-card:hover .category-card__image,
-	.gallery-trigger:hover img {
+	.gallery-page .gallery-trigger:hover img {
 		transform: scale(1.025);
 	}
 }
