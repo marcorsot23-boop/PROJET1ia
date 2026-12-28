@@ -29,7 +29,7 @@ const series = [
 >
 	<main id="contenu" class="portfolio-page">
 		<nav class="breadcrumbs" aria-label="Fil d’Ariane">
-			<a href="/">Accueil</a>
+			<a href="/accueil/">Accueil</a>
 			<span aria-hidden="true">/</span>
 			<span aria-current="page">Portfolio</span>
 		</nav>
@@ -45,7 +45,7 @@ const series = [
 
 		<div class="category-grid">
 			{
-				series.map((item, index) => (
+				series.map((item) => (
 					<a class="category-card" href={item.href}>
 						<img
 							class="category-card__image"
@@ -56,9 +56,6 @@ const series = [
 							loading="lazy"
 							decoding="async"
 						/>
-						<span class="category-card__number">
-							{String(index + 1).padStart(2, "0")}
-						</span>
 						<span class="category-card__title">{item.title}</span>
 						<span class="category-card__note">{item.description}</span>
 					</a>
